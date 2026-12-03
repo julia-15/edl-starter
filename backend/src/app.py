@@ -91,8 +91,11 @@ app = FastAPI(
 )
 
 # Configuration CORS pour le frontend
-cors_origins_str = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:3000")
-cors_origins = [origin.strip().rstrip("/") for origin in cors_origins_str.split(",")]
+cors_origins = [
+    "http://localhost:5173",
+    "http://localhost:3000",
+    "https://taskflow-frontend-7x6o.onrender.com",
+]
 
 app.add_middleware(
     CORSMiddleware,
@@ -101,7 +104,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 
 # =============================================================================
 # ENDPOINTS
